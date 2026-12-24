@@ -12,22 +12,24 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // Mengambil informasi kelas
+        // Mengambil profil kelas
         $classProfile = ClassProfile::first();
 
         // Mengambil pengaturan website
         $siteSetting = SiteSetting::first();
 
-        // Mengambil 3 album terbaru
+        // Mengambil semua album beserta foto
         $albums = Album::with('photos')
             ->latest()
-            ->take(3)
             ->get();
 
-        // Menghitung jumlah anggota kelas
-        $totalMembers = Member::count();
+        // Mengambil semua anggota kelas
+        $members = Member::orderBy('attendance_number')->get();
 
-        // Mengambil struktur organisasi
+        // Mengambil jumlah anggota
+        $totalMembers = $members->count();
+
+        // Mengambil struktur kelas beserta data anggota
         $structures = Structure::with('member')
             ->orderBy('sort_order')
             ->get();
@@ -36,6 +38,7 @@ class HomeController extends Controller
             'classProfile',
             'siteSetting',
             'albums',
+            'members',
             'totalMembers',
             'structures'
         ));

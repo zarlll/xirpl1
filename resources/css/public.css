@@ -1,11 +1,16 @@
-/* =================================
-   GLOBAL
-================================= */
+
+/* =========================================
+   1. GLOBAL
+========================================= */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 .public-page {
@@ -20,62 +25,85 @@
     margin: auto;
 }
 
-/* =================================
-   NAVBAR
-================================= */
+section[id],
+footer[id] {
+    scroll-margin-top: 95px;
+}
+
+
+/* =========================================
+   2. NAVBAR
+========================================= */
 
 .navbar {
-    position: absolute;
+    position: sticky;
     top: 0;
-    left: 0;
+    z-index: 999;
     width: 100%;
-    z-index: 10;
-    padding: 25px 0;
+    height: 82px;
+    background: rgba(15, 35, 75, 0.97);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
 
 .navbar .container {
+    height: 82px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 }
+
+/* LOGO DAN NAMA KELAS */
 
 .navbar-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    color: white;
-    font-size: 23px;
-    font-weight: 700;
+    gap: 14px;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .navbar-brand img {
-    width: 38px;
-    height: 38px;
+    width: 64px;
+    height: 64px;
     object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 10px;
 }
+
+/* MENU NAVBAR */
 
 .navbar-menu {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 10px;
 }
 
 .navbar-menu a {
-    color: white;
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
-    transition: 0.3s;
+    padding: 11px 15px;
+    border-radius: 10px;
+    white-space: nowrap;
+    transition: 0.3s ease;
 }
 
 .navbar-menu a:hover {
-    color: #bfdbfe;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
 }
 
-/* =================================
-   HERO HOME
-================================= */
+
+/* =========================================
+   3. HERO HOME
+========================================= */
 
 .hero {
     min-height: 650px;
@@ -146,9 +174,10 @@
     transform: translateY(-3px);
 }
 
-/* =================================
-   SECTION HEADING
-================================= */
+
+/* =========================================
+   4. SECTION HEADING
+========================================= */
 
 .section-heading {
     text-align: center;
@@ -175,9 +204,10 @@
     line-height: 1.8;
 }
 
-/* =================================
-   CLASS INFORMATION
-================================= */
+
+/* =========================================
+   5. CLASS INFORMATION
+========================================= */
 
 .class-info {
     padding: 90px 0;
@@ -206,9 +236,161 @@
     font-size: 15px;
 }
 
-/* =================================
-   ALBUM SECTION
-================================= */
+
+/* =========================================
+   6. ABOUT SECTION
+========================================= */
+
+.about-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.about-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.about-heading span {
+    color: #2563eb;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.about-heading h2 {
+    font-size: 34px;
+    color: #172554;
+    margin: 12px 0;
+}
+
+.about-heading p {
+    max-width: 750px;
+    margin: auto;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.about-card {
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+.about-card span {
+    color: #2563eb;
+    font-size: 14px;
+}
+
+.about-card h3 {
+    color: #172554;
+    font-size: 21px;
+    margin: 15px 0;
+}
+
+.about-card p {
+    color: #64748b;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.teacher-card {
+    margin-top: 25px;
+    padding: 30px;
+    text-align: center;
+    background: #eff6ff;
+    border-radius: 14px;
+}
+
+.teacher-card span {
+    color: #2563eb;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.teacher-card h3 {
+    margin-top: 12px;
+    font-size: 23px;
+    color: #172554;
+}
+
+
+/* =========================================
+   7. STRUCTURE SECTION
+========================================= */
+
+.structure-section {
+    padding: 90px 0;
+    background: #f4f7fc;
+}
+
+.structure-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.structure-card {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(15, 35, 75, 0.07);
+    transition: transform 0.3s ease;
+}
+
+.structure-card:hover {
+    transform: translateY(-6px);
+}
+
+.structure-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.structure-placeholder {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dce8fa;
+    color: #16366f;
+    font-size: 60px;
+}
+
+.structure-content {
+    padding: 22px;
+}
+
+.structure-content span {
+    color: #3975c9;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.structure-content h3 {
+    color: #142d55;
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.structure-content p {
+    color: #718096;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   8. ALBUM SECTION
+========================================= */
 
 .album-section {
     padding: 90px 0;
@@ -222,7 +404,7 @@
 }
 
 .album-card {
-    background: white;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     overflow: hidden;
@@ -299,155 +481,229 @@
     color: #64748b;
 }
 
-/* =================================
-   ABOUT PAGE
-================================= */
 
-.page-hero {
-    min-height: 390px;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    color: white;
-    background: linear-gradient(135deg, #0f2f65, #2563eb);
-    padding: 120px 20px 60px;
-}
+/* =========================================
+   9. MEMBER SECTION
+========================================= */
 
-.page-hero span,
-.about-heading span,
-.teacher-card span {
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: #93c5fd;
-}
-
-.page-hero h1 {
-    font-size: clamp(36px, 5vw, 55px);
-    margin: 18px 0;
-}
-
-.page-hero p {
-    max-width: 600px;
-    margin: auto;
-    line-height: 1.8;
-    color: #dbeafe;
-}
-
-.about-section {
-    padding: 80px 0;
+.member-section {
+    padding: 90px 0;
     background: #ffffff;
 }
 
-.about-heading {
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.member-card {
+    background: #f4f7fc;
+    border-radius: 16px;
+    overflow: hidden;
     text-align: center;
-    margin-bottom: 45px;
+    transition: transform 0.3s ease;
 }
 
-.about-heading span {
-    color: #2563eb;
+.member-card:hover {
+    transform: translateY(-5px);
 }
 
-.about-heading h2 {
-    font-size: 34px;
-    color: #172554;
+.member-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.member-placeholder {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dce8fa;
+    color: #16366f;
+    font-size: 55px;
+}
+
+.member-content {
+    padding: 17px 12px;
+}
+
+.member-content span {
+    color: #3975c9;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.member-content h3 {
+    color: #142d55;
+    font-size: 16px;
+    margin-top: 7px;
+}
+
+.member-total {
+    text-align: center;
+    margin-top: 35px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   10. FOOTER DAN KONTAK
+========================================= */
+
+.footer {
+    background: #0b1d3b;
+    padding: 55px 0 18px;
+    text-align: center;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-label {
+    color: #8dbbff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.footer-content h2 {
+    color: #ffffff;
+    font-size: 28px;
     margin: 12px 0;
 }
 
-.about-heading p {
-    max-width: 750px;
-    margin: auto;
-    color: #64748b;
-    line-height: 1.8;
-}
-
-.about-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.about-card {
-    padding: 30px;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    background: #f8fafc;
-}
-
-.about-card span {
-    color: #2563eb;
+.footer-content p {
+    color: #c5d2e8;
     font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
 }
 
-.about-card h3 {
-    color: #172554;
-    font-size: 21px;
-    margin: 15px 0;
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.about-card p {
-    color: #64748b;
-    line-height: 1.8;
-    white-space: pre-line;
+.footer-socials a {
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: 0.3s;
 }
 
-.teacher-card {
-    margin-top: 25px;
-    padding: 30px;
-    text-align: center;
-    background: #eff6ff;
-    border-radius: 14px;
+.footer-socials a:hover {
+    background: #ffffff;
+    color: #0b1d3b;
 }
 
-.teacher-card span {
-    color: #2563eb;
+.footer-bottom {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.teacher-card h3 {
-    margin-top: 12px;
-    font-size: 23px;
-    color: #172554;
+.footer-bottom p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
 }
 
-/* =================================
-   FOOTER
-================================= */
 
-.footer {
-    background: #172554;
-    color: #cbd5e1;
-    text-align: center;
-    padding: 25px 0;
-    font-size: 14px;
+/* =========================================
+   11. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .navbar-menu {
+        gap: 5px;
+    }
+
+    .navbar-menu a {
+        padding: 10px 9px;
+        font-size: 14px;
+    }
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+    .navbar-brand img {
+        width: 54px;
+        height: 54px;
+    }
 }
-
-/* =================================
-   RESPONSIVE
-================================= */
 
 @media (max-width: 900px) {
     .album-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .structure-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .member-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
+
+/* =========================================
+   12. RESPONSIVE HP
+========================================= */
+
 @media (max-width: 768px) {
+    .navbar {
+        height: auto;
+    }
+
     .navbar .container {
+        height: auto;
+        min-height: 66px;
         flex-direction: column;
-        gap: 18px;
+        justify-content: center;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+        gap: 10px;
+    }
+
+    .navbar-brand img {
+        width: 42px;
+        height: 42px;
     }
 
     .navbar-menu {
-        gap: 16px;
-        flex-wrap: wrap;
-        justify-content: center;
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 4px;
+        padding-bottom: 3px;
     }
 
     .navbar-menu a {
         font-size: 12px;
+        padding: 8px 10px;
     }
 
     .hero {
         min-height: 600px;
+        height: 85vh;
         text-align: center;
     }
 
@@ -458,16 +714,300 @@
     .hero-description {
         font-size: 15px;
     }
+
+    .structure-section,
+    .member-section {
+        padding: 60px 0;
+    }
+
+    .structure-card img,
+    .structure-placeholder {
+        height: 230px;
+    }
+
+    .member-card img,
+    .member-placeholder {
+        height: 170px;
+    }
+
+    .footer {
+        padding: 40px 0 15px;
+    }
+
+    .footer-content h2 {
+        font-size: 24px;
+    }
 }
+
+
+/* =========================================
+   13. RESPONSIVE HP KECIL
+========================================= */
 
 @media (max-width: 650px) {
     .about-grid,
-    .album-grid {
+    .album-grid,
+    .structure-grid {
         grid-template-columns: 1fr;
+    }
+
+    .member-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .about-heading h2,
     .section-heading h2 {
         font-size: 28px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .about-section,
+    .class-info,
+    .album-section {
+        padding: 60px 0;
+    }
+
+    .member-card img,
+    .member-placeholder {
+        height: 170px;
+    }
+
+    .footer-socials {
+        gap: 8px;
+    }
+
+    .footer-socials a {
+        padding: 9px 13px;
+    }
+}
+
+
+/* =================================
+   HERO ANIMATION
+================================= */
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-animate {
+    opacity: 0;
+    animation: heroFadeUp 0.8s ease forwards;
+}
+
+.animate-1 {
+    animation-delay: 0.2s;
+}
+
+.animate-2 {
+    animation-delay: 0.4s;
+}
+
+.animate-3 {
+    animation-delay: 0.6s;
+}
+
+.animate-4 {
+    animation-delay: 0.8s;
+}
+
+/* HERO BUTTON HOVER */
+
+.hero-button {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-animate {
+        opacity: 1;
+        animation: none;
+        transform: none;
+    }
+
+    .hero-button {
+        transition: none;
+    }
+}
+
+
+/* =================================
+   HERO BACKGROUND ANIMATION
+================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-position: center;
+    background-size: cover;
+    animation: heroBackgroundZoom 18s ease-in-out infinite alternate;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero {
+        animation: none;
+    }
+}
+
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-position: center 50%;
+    background-size: cover;
+    will-change: background-position;
+}
+
+
+/* =================================
+   ABOUT SECTION ANIMATION
+================================= */
+
+.about-section .section-heading {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.about-section .about-content {
+    opacity: 0;
+    transform: translateX(-35px);
+    transition: all 0.8s ease;
+}
+
+.about-section .class-info {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all 0.8s ease 0.2s;
+}
+
+/* ACTIVE STATE */
+
+.about-section.show-animation .section-heading,
+.about-section.show-animation .about-content,
+.about-section.show-animation .class-info {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-section .section-heading,
+    .about-section .about-content,
+    .about-section .class-info {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* =================================
+   GLOBAL SCROLL REVEAL
+================================= */
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+    transition-delay: var(--reveal-delay, 0s);
+}
+
+[data-reveal="left"] {
+    transform: translateX(-35px);
+}
+
+[data-reveal="right"] {
+    transform: translateX(35px);
+}
+
+[data-reveal="zoom"] {
+    transform: scale(0.92);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* =================================
+   ABOUT HEADING REVEAL
+================================= */
+
+.about-section .section-heading [data-reveal],
+.about-section .section-heading {
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.about-section .section-heading {
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.about-section .section-heading.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =================================
+   HERO TYPING ANIMATION
+================================= */
+
+#hero-typing {
+    display: inline;
+    border-right: 3px solid currentColor;
+    padding-right: 5px;
+    animation: typingCursor 0.8s steps(1) infinite;
+}
+
+@keyframes typingCursor {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hero-typing {
+        animation: none;
+        border-right: none;
     }
 }
