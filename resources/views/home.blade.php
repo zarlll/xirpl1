@@ -150,6 +150,14 @@
             @forelse($albums as $album)
 
                 <div class="album-card"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Lihat semua foto {{ $album->title }}"
+                    data-album-title="{{ $album->title }}"
+                    data-album-photos="{{ $album->photos->map(fn($photo) => [
+                        'url' => asset('storage/' . $photo->image),
+                        'caption' => $photo->caption
+                    ])->values()->toJson() }}"
                     data-reveal="zoom"
                     style="--reveal-delay: {{ ($loop->index % 6) * 0.12 }}s;">
 
@@ -170,6 +178,10 @@
                         <p>
                             {{ $album->description ?? 'Dokumentasi kegiatan kelas XI RPL 1.' }}
                         </p>
+
+                        <span class="album-view-text">
+                            Lihat semua foto →
+                        </span>
                     </div>
 
                 </div>
@@ -181,6 +193,34 @@
 
     </div>
 </section>
+
+
+{{-- ALBUM PHOTO MODAL --}}
+<div class="album-modal" id="albumModal" aria-hidden="true">
+
+    <div class="album-modal-content">
+
+        <div class="album-modal-header">
+            <div>
+                <span>OUR MEMORIES</span>
+                <h2 id="albumModalTitle">Nama Album</h2>
+            </div>
+
+            <button type="button"
+                class="album-modal-close"
+                id="closeAlbumModal"
+                aria-label="Tutup galeri">
+                &times;
+            </button>
+        </div>
+
+        <div class="album-modal-grid" id="albumModalGrid">
+        </div>
+
+    </div>
+
+</div>
+
 
 
 {{-- 5. ANGGOTA KELAS --}}

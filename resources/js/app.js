@@ -146,3 +146,89 @@ if (typingElement) {
 
     setTimeout(typeText, 900);
 }
+
+
+/* =================================
+   ALBUM PHOTO MODAL
+================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.querySelector('#albumModal');
+    const modalTitle = document.querySelector('#albumModalTitle');
+    const modalGrid = document.querySelector('#albumModalGrid');
+    const closeButton = document.querySelector('#closeAlbumModal');
+
+    if (!modal || !modalTitle || !modalGrid || !closeButton) return;
+
+    const albumCards = document.querySelectorAll('.album-card[data-album-photos]');
+
+    function openAlbum(card) {
+        const title = card.dataset.albumTitle;
+        const photos = JSON.parse(card.dataset.albumPhotos || '[]');
+
+        modalTitle.textContent = title;
+        modalGrid.innerHTML = '';
+
+        if (photos.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'album-modal-empty';
+            empty.textContent = 'Belum ada foto di album ini.';
+            modalGrid.appendChild(empty);
+        }
+
+        photos.forEach(photo => {
+            const item = document.createElement('div');
+            item.className = 'album-modal-item';
+
+            const img = document.createElement('img');
+            img.src = photo.url;
+            img.alt = photo.caption || title;
+            img.loading = 'lazy';
+
+            item.appendChild(img);
+
+            if (photo.caption) {
+                const caption = document.createElement('p');
+                caption.textContent = photo.caption;
+                item.appendChild(caption);
+            }
+
+            modalGrid.appendChild(item);
+        });
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAlbum() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    albumCards.forEach(card => {
+        card.addEventListener('click', () => openAlbum(card));
+
+        card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openAlbum(card);
+            }
+        });
+    });
+
+    closeButton.addEventListener('click', closeAlbum);
+
+    modal.addEventListener('click', event => {
+        if (event.target === modal) {
+            closeAlbum();
+        }
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+            closeAlbum();
+        }
+    });
+});

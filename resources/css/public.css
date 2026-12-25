@@ -1011,3 +1011,160 @@ footer[id] {
         border-right: none;
     }
 }
+
+
+/* =================================
+   ALBUM CLICK & MODAL
+================================= */
+
+.album-card[role="button"] {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.album-card[role="button"]:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.album-view-text {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* MODAL */
+
+.album-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 20, 40, 0.85);
+    padding: 30px 15px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.album-modal.is-open {
+    display: flex;
+}
+
+.album-modal-content {
+    width: 100%;
+    max-width: 1050px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.album-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.album-modal-header span {
+    color: #2563eb;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.album-modal-header h2 {
+    color: #1e293b;
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+.album-modal-close {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-size: 28px;
+    cursor: pointer;
+    font-weight: 400;
+    flex-shrink: 0;
+}
+
+.album-modal-close:hover {
+    background: #e2e8f0;
+}
+
+.album-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.album-modal-item {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #f1f5f9;
+}
+
+.album-modal-item img {
+    width: 100%;
+    height: 220px;
+    display: block;
+    object-fit: cover;
+}
+
+.album-modal-item p {
+    padding: 10px 12px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.album-modal-empty {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .album-modal-content {
+        padding: 20px;
+    }
+
+    .album-modal-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .album-modal-item img {
+        height: 170px;
+    }
+}
+
+@media (max-width: 480px) {
+    .album-modal {
+        padding: 12px;
+    }
+
+    .album-modal-content {
+        padding: 15px;
+    }
+
+    .album-modal-header h2 {
+        font-size: 20px;
+    }
+
+    .album-modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .album-modal-item img {
+        height: 230px;
+    }
+}
